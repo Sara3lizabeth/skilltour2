@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with multi-provider identity support",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Global unique identifier from Firebase Auth" },
+        "email": { "type": "string", "description": "Primary email address" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "student"] },
+        "googleId": { "type": "string", "description": "External Google ID (sub) if authenticated via Google" },
+        "authProvider": { "type": "string", "enum": ["password", "google.com", "github.com"], "description": "Main provider used for the last login" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "lastLoginAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Educational course metadata",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "slug": { "type": "string", "description": "URL-friendly version of title" },
+        "description": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["beginner", "intermediate", "expert"] },
+        "category": { "type": "string" },
+        "isAIPowered": { "type": "boolean" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "createdAt", "updatedAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Individual lesson content within a course",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "level": { "type": "string", "enum": ["easy", "intermediate", "difficult"] },
+        "order": { "type": "number" },
+        "videoUrl": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "durationMinutes": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "order"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Tracks a student's relationship and progress in a course",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "completed", "dropped"] },
+        "completedLessons": { "type": "array", "items": { "type": "string" } },
+        "progressPercentage": { "type": "number" },
+        "currentLevel": { "type": "string", "enum": ["easy", "intermediate", "difficult"] },
+        "quizScores": { "type": "object", "description": "Mapping of quizId to score" },
+        "certificateId": { "type": "string" },
+        "enrolledAt": { "type": "string", "format": "date-time" },
+        "lastAccessedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseId", "enrolledAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Verified proof of course completion",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "issuedAt": { "type": "string", "format": "date-time" },
+        "verificationCode": { "type": "string", "description": "Unique code for public verification" }
+      },
+      "required": ["userId", "courseId", "issuedAt", "verificationCode"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Public and private user profile data"
+    },
+    "courses": {
+      "schema": "Course",
+      "description": "Catalog of available educational content"
+    },
+    "courses/{courseId}/lessons": {
+      "schema": "Lesson",
+      "description": "Syllabus of a specific course"
+    },
+    "enrollments": {
+      "schema": "Enrollment",
+      "description": "Active and past student course progress"
+    },
+    "certificates": {
+      "schema": "Certificate",
+      "description": "Official records of completion"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Skilltour Academy",
+  "description": "Plataforma de formación técnica superior potenciada por IA.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
